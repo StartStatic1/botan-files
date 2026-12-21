@@ -1,0 +1,7 @@
+{
+  "versionCode": 14,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/StartStatic1/botan-files/releases/download/v1.2.0/BotanFiles-v1.2.0.apk",
+  "sha256": "c67f6caa71453f499455c82abe65da968286507977777d6e7e89ff2e0ceb68ab",
+  "releaseNotes": "• Segurar em cima de pastas nas Categorias (Imagens, Vídeos, Áudio, Documentos, APKs) para selecionar várias e mover para a Lixeira ou excluir permanentemente, removendo pastas vazias automaticamente.\n• Novo Tema Claro de alto contraste + modo Sistema e Layout Clássico (PC) com pastinhas amarelas, contagem de itens e data formatada.\n• Atualização remota integrada: o app verifica novas versões e instala direto por dentro dele.\n• Tela de Configurações completa: Aparência, Arquivos e pastas, Limpeza automática da Lixeira (7/30 dias), Limpar cache de miniaturas e Atualizações."
+}

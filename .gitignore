@@ -1,0 +1,24 @@
+# Secrets, signing keys & local config (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+local.properties
+.env
+.env.*
+
+# Build outputs & APKs
+*.apk
+*.aab
+build/
+app/build/
+.gradle/
+.kotlin/
+.idea/
+.cxx/
+captures/
+*.iml
+
+# Temporary helper scripts
+/*.py
