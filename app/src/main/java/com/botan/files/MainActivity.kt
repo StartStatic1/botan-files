@@ -395,14 +395,16 @@ private fun BotanRootApp(
         )
     }
 
-    UpdateDialog(
-        state = state.updateState,
-        onStartDownload = viewModel::startUpdateDownload,
-        onCancelDownload = viewModel::cancelUpdateDownload,
-        onOpenInstallPermission = viewModel::openInstallPermissionSettings,
-        onRetryInstall = viewModel::retryInstallDownloadedApk,
-        onDismiss = viewModel::dismissUpdateDialog
-    )
+    if (BuildConfig.ENABLE_IN_APP_UPDATE) {
+        UpdateDialog(
+            state = state.updateState,
+            onStartDownload = viewModel::startUpdateDownload,
+            onCancelDownload = viewModel::cancelUpdateDownload,
+            onOpenInstallPermission = viewModel::openInstallPermissionSettings,
+            onRetryInstall = viewModel::retryInstallDownloadedApk,
+            onDismiss = viewModel::dismissUpdateDialog
+        )
+    }
 }
 
 @Composable

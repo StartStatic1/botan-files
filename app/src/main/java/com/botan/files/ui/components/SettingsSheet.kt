@@ -201,7 +201,8 @@ fun SettingsSheet(
                 }
             }
 
-            // 5. Atualizações
+            // 5. Atualizações (apenas na distribuição direta) / Sobre (Google Play)
+            if (BuildConfig.ENABLE_IN_APP_UPDATE) {
             SettingsSection(title = "Atualizações") {
                 SettingToggleRow(
                     title = "Verificar atualizações ao abrir",
@@ -276,6 +277,27 @@ fun SettingsSheet(
                             Spacer(Modifier.width(8.dp))
                             Text("Verificar atualizações agora")
                         }
+                    }
+                }
+            }
+            } else {
+                SettingsSection(title = "Sobre") {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 14.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "Botan Files",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = BotanColors.TextPrimary
+                        )
+                        Text(
+                            text = "Versão atual: v${BuildConfig.VERSION_NAME}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = BotanColors.TextSecondary
+                        )
                     }
                 }
             }

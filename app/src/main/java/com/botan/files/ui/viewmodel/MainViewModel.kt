@@ -254,7 +254,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             loadFolder(File(_uiState.value.currentDirPath))
             refreshTrash()
             refreshThumbnailCacheSize()
-            if (!autoUpdateChecked && _uiState.value.settings.autoCheckUpdates) {
+            if (BuildConfig.ENABLE_IN_APP_UPDATE && !autoUpdateChecked && _uiState.value.settings.autoCheckUpdates) {
                 autoUpdateChecked = true
                 checkForUpdates(manual = false)
             }
@@ -1036,6 +1036,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun checkForUpdates(manual: Boolean) {
+        if (!BuildConfig.ENABLE_IN_APP_UPDATE) return
         if (_uiState.value.updateState is UpdateUiState.Downloading) return
         if (manual) {
             _uiState.update { it.copy(updateState = UpdateUiState.Checking) }
@@ -1060,6 +1061,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startUpdateDownload() {
+        if (!BuildConfig.ENABLE_IN_APP_UPDATE) return
         val current = _uiState.value.updateState
         val info = (current as? UpdateUiState.Available)?.info ?: return
         updateDownloadJob?.cancel()
