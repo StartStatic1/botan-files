@@ -25,7 +25,8 @@ enum class ViewMode {
 enum class AppThemeMode(val id: String, val label: String) {
     DARK("dark", "Escuro"),
     LIGHT("light", "Claro"),
-    SYSTEM("system", "Sistema");
+    SYSTEM("system", "Sistema"),
+    BOTAN("botan", "Botan");
 
     companion object {
         fun fromId(id: String?): AppThemeMode =

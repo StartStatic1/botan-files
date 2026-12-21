@@ -30,7 +30,13 @@ data class BotanPalette(
     val textMuted: Color,
     val dangerRed: Color,
     val dangerRedTint: Color,
-    val classicListBg: Color
+    val classicListBg: Color,
+    /** Cor de texto/ícone sobre o acento principal (botões, pílulas ativas, seleção). */
+    val onAccent: Color = Color.White,
+    /** Acento secundário (rosa). Por padrão acompanha o acento principal. */
+    val accentPink: Color = accentBlue,
+    /** Toque dourado (lua) para destaques. */
+    val accentGold: Color = Color(0xFFFBBF24)
 )
 
 val DarkBotanPalette = BotanPalette(
@@ -69,6 +75,31 @@ val LightBotanPalette = BotanPalette(
     classicListBg = Color(0xFFFFFFFF)
 )
 
+/**
+ * Tema "Botan": paleta noturna índigo/roxo inspirada na mascote chibi da Botan
+ * e no banner do Botan Drive (ciano turquesa, rosa e dourado da lua).
+ */
+val BotanNightPalette = BotanPalette(
+    isLight = false,
+    bgGraphite = Color(0xFF0E102B),
+    surfaceCard = Color(0xFF181A3F),
+    surfaceElevated = Color(0xFF212454),
+    borderSubtle = Color(0xFF343875),
+    dividerSubtle = Color(0xFF2C2F66),
+    accentBlue = Color(0xFF22D3EE),
+    accentBlueLight = Color(0xFF67E8F9),
+    accentBlueTint = Color(0x2922D3EE),
+    textPrimary = Color(0xFFF8FAFF),
+    textSecondary = Color(0xFFB8BCE3),
+    textMuted = Color(0xFF8C90C4),
+    dangerRed = Color(0xFFFB7185),
+    dangerRedTint = Color(0x24FB7185),
+    classicListBg = Color(0xFF12143A),
+    onAccent = Color(0xFF0B0D26),
+    accentPink = Color(0xFFF472B6),
+    accentGold = Color(0xFFFDE68A)
+)
+
 val LocalBotanPalette = staticCompositionLocalOf { DarkBotanPalette }
 
 object BotanColors {
@@ -102,6 +133,12 @@ object BotanColors {
         @Composable @ReadOnlyComposable get() = LocalBotanPalette.current.dangerRedTint
     val ClassicListBg: Color
         @Composable @ReadOnlyComposable get() = LocalBotanPalette.current.classicListBg
+    val OnAccent: Color
+        @Composable @ReadOnlyComposable get() = LocalBotanPalette.current.onAccent
+    val AccentPink: Color
+        @Composable @ReadOnlyComposable get() = LocalBotanPalette.current.accentPink
+    val AccentGold: Color
+        @Composable @ReadOnlyComposable get() = LocalBotanPalette.current.accentGold
 
     // Subtle, harmonious category accents (clear on both Dark and Light)
     val CatImage = Color(0xFF3B82F6)
@@ -118,6 +155,27 @@ object BotanColors {
     val ClassicFolderFront = Color(0xFFE7B355)
     val ClassicFolderHighlight = Color(0xFFF3C874)
 }
+
+private val BotanNightScheme = darkColorScheme(
+    primary = BotanNightPalette.accentBlue,
+    onPrimary = BotanNightPalette.onAccent,
+    primaryContainer = Color(0xFF164E63),
+    onPrimaryContainer = BotanNightPalette.accentBlueLight,
+    secondary = BotanNightPalette.accentPink,
+    onSecondary = BotanNightPalette.onAccent,
+    tertiary = BotanNightPalette.accentGold,
+    onTertiary = BotanNightPalette.onAccent,
+    background = BotanNightPalette.bgGraphite,
+    onBackground = BotanNightPalette.textPrimary,
+    surface = BotanNightPalette.surfaceCard,
+    onSurface = BotanNightPalette.textPrimary,
+    surfaceVariant = BotanNightPalette.surfaceElevated,
+    onSurfaceVariant = BotanNightPalette.textSecondary,
+    outline = BotanNightPalette.borderSubtle,
+    outlineVariant = BotanNightPalette.borderSubtle,
+    error = BotanNightPalette.dangerRed,
+    onError = BotanNightPalette.onAccent
+)
 
 private val BotanDarkScheme = darkColorScheme(
     primary = DarkBotanPalette.accentBlue,
@@ -207,6 +265,7 @@ fun resolveIsLightTheme(themeMode: AppThemeMode): Boolean = when (themeMode) {
     AppThemeMode.DARK -> false
     AppThemeMode.LIGHT -> true
     AppThemeMode.SYSTEM -> !isSystemInDarkTheme()
+    AppThemeMode.BOTAN -> false
 }
 
 @Composable
@@ -215,8 +274,16 @@ fun BotanFilesTheme(
     content: @Composable () -> Unit
 ) {
     val isLight = resolveIsLightTheme(themeMode)
-    val palette = if (isLight) LightBotanPalette else DarkBotanPalette
-    val colorScheme = if (isLight) BotanLightScheme else BotanDarkScheme
+    val palette = when {
+        themeMode == AppThemeMode.BOTAN -> BotanNightPalette
+        isLight -> LightBotanPalette
+        else -> DarkBotanPalette
+    }
+    val colorScheme = when {
+        themeMode == AppThemeMode.BOTAN -> BotanNightScheme
+        isLight -> BotanLightScheme
+        else -> BotanDarkScheme
+    }
 
     CompositionLocalProvider(LocalBotanPalette provides palette) {
         MaterialTheme(

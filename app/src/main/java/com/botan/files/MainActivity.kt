@@ -70,6 +70,7 @@ import com.botan.files.model.AppTab
 import com.botan.files.ui.components.PermissionScreen
 import com.botan.files.ui.components.SettingsSheet
 import com.botan.files.ui.components.UpdateDialog
+import com.botan.files.model.AppThemeMode
 import com.botan.files.ui.theme.resolveIsLightTheme
 import com.botan.files.ui.screens.FilesScreen
 import com.botan.files.ui.screens.HomeScreen
@@ -102,8 +103,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val isLight = resolveIsLightTheme(state.settings.themeMode)
-            LaunchedEffect(isLight) {
-                if (isLight) {
+            val isBotan = state.settings.themeMode == AppThemeMode.BOTAN
+            LaunchedEffect(isLight, isBotan) {
+                if (isBotan) {
+                    enableEdgeToEdge(
+                        statusBarStyle = SystemBarStyle.dark(0xFF0E102B.toInt()),
+                        navigationBarStyle = SystemBarStyle.dark(0xFF0E102B.toInt())
+                    )
+                } else if (isLight) {
                     enableEdgeToEdge(
                         statusBarStyle = SystemBarStyle.light(0xFFF5F7FA.toInt(), 0xFFF5F7FA.toInt()),
                         navigationBarStyle = SystemBarStyle.light(0xFFFFFFFF.toInt(), 0xFFFFFFFF.toInt())

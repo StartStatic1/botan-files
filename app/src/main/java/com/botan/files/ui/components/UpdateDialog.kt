@@ -1,6 +1,12 @@
 package com.botan.files.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.botan.files.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,6 +49,16 @@ fun UpdateDialog(
                 titleContentColor = BotanColors.TextPrimary,
                 textContentColor = BotanColors.TextSecondary,
                 shape = RoundedCornerShape(20.dp),
+                icon = {
+                    Image(
+                        painter = painterResource(R.drawable.botan_mascot_icon),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                    )
+                },
                 title = {
                     Column {
                         Text(
@@ -79,7 +95,7 @@ fun UpdateDialog(
                         onClick = onStartDownload,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = BotanColors.AccentBlue,
-                            contentColor = Color.White
+                            contentColor = BotanColors.OnAccent
                         ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
@@ -185,7 +201,7 @@ fun UpdateDialog(
                         onClick = onOpenInstallPermission,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = BotanColors.AccentBlue,
-                            contentColor = Color.White
+                            contentColor = BotanColors.OnAccent
                         ),
                         shape = RoundedCornerShape(12.dp)
                     ) {

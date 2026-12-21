@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "1.2.0",
-  "apkUrl": "https://github.com/StartStatic1/botan-files/releases/download/v1.2.0/BotanFiles-v1.2.0.apk",
-  "sha256": "c67f6caa71453f499455c82abe65da968286507977777d6e7e89ff2e0ceb68ab",
-  "releaseNotes": "• Segurar em cima de pastas nas Categorias (Imagens, Vídeos, Áudio, Documentos, APKs) para selecionar várias e mover para a Lixeira ou excluir permanentemente, removendo pastas vazias automaticamente.\n• Novo Tema Claro de alto contraste + modo Sistema e Layout Clássico (PC) com pastinhas amarelas, contagem de itens e data formatada.\n• Atualização remota integrada: o app verifica novas versões e instala direto por dentro dele.\n• Tela de Configurações completa: Aparência, Arquivos e pastas, Limpeza automática da Lixeira (7/30 dias), Limpar cache de miniaturas e Atualizações."
+  "versionCode": 15,
+  "versionName": "1.2.1",
+  "apkUrl": "https://github.com/StartStatic1/botan-files/releases/download/v1.2.1/BotanFiles-v1.2.1.apk",
+  "sha256": "f6619f99fcc83582b08093afa62e9207ecfe30a18eebc6255c4915098b07962d",
+  "releaseNotes": "• Novo ícone do app: a mascote chibi da Botan segurando uma pasta de arquivos, na tela inicial, na instalação e no cabeçalho da tela Início.\n• Novo Tema Botan nas Configurações: visual noturno índigo/roxo com destaques em ciano, rosa e dourado da lua, ótimo nos estilos Moderno e Clássico (PC).\n• Ícone da Botan também no aviso de nova atualização."
 }

@@ -121,7 +121,7 @@ fun PermissionScreen(
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = BotanColors.AccentBlue,
-                    contentColor = androidx.compose.ui.graphics.Color.White
+                    contentColor = BotanColors.OnAccent
                 )
             ) {
                 Text(

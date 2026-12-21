@@ -927,7 +927,7 @@ private fun FileListRow(
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BotanColors.OnAccent,
                         modifier = Modifier.size(14.dp)
                     )
                 }
@@ -997,7 +997,7 @@ private fun FileGridCard(
                         Icon(
                             imageVector = Icons.Rounded.Check,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = BotanColors.OnAccent,
                             modifier = Modifier.size(13.dp)
                         )
                     }
@@ -1255,7 +1255,7 @@ private fun SelectionCheckCircle(selected: Boolean) {
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = BotanColors.OnAccent,
                 modifier = Modifier.size(14.dp)
             )
         }
@@ -1394,7 +1394,7 @@ private fun SegmentChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         text = label,
         style = MaterialTheme.typography.labelMedium,
-        color = if (selected) Color.White else BotanColors.TextSecondary,
+        color = if (selected) BotanColors.OnAccent else BotanColors.TextSecondary,
         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         modifier = Modifier
             .clip(RoundedCornerShape(9.dp))

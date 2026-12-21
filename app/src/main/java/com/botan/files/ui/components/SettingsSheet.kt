@@ -100,7 +100,7 @@ fun SettingsSheet(
             SettingsSection(title = "Aparência") {
                 SegmentedOptionRow(
                     title = "Tema",
-                    subtitle = "Escolha entre tema escuro, claro ou seguir o sistema",
+                    subtitle = "Escuro, Claro, Sistema ou Botan (noturno ciano e rosa)",
                     options = AppThemeMode.entries.map { it to it.label },
                     selected = settings.themeMode,
                     onSelect = onThemeModeChange
@@ -256,7 +256,7 @@ fun SettingsSheet(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = BotanColors.AccentBlue,
-                            contentColor = Color.White
+                            contentColor = BotanColors.OnAccent
                         )
                     ) {
                         if (updateState is UpdateUiState.Checking) {
@@ -358,7 +358,7 @@ private fun <T> SegmentedOptionRow(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (isSelected) Color.White else BotanColors.TextSecondary,
+                        color = if (isSelected) BotanColors.OnAccent else BotanColors.TextSecondary,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                         maxLines = 1
                     )
