@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      Google Play variant: storage access on Android 11+ is granted exclusively via
+      MANAGE_EXTERNAL_STORAGE (All files access), and on Android 8-10 via
+      READ/WRITE_EXTERNAL_STORAGE. The READ_MEDIA_* permissions are never requested at
+      runtime, so they are removed here to avoid the separate Photo & Video permissions
+      declaration in the Play Console.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+</manifest>
