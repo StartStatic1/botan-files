@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botan Files — Gerenciador de arquivos para Android</title>
+  <meta name="description" content="Botan Files: gerenciador de arquivos rápido, leve e sem anúncios para Android. Baixe o APK direto ou participe do teste fechado na Google Play." />
+  <meta name="theme-color" content="#0E102B" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <meta property="og:title" content="Botan Files" />
+  <meta property="og:description" content="Gerenciador de arquivos rápido, leve e sem anúncios para Android." />
+  <meta property="og:image" content="https://startstatic1.github.io/botan-files/assets/banner.png" />
+  <style>
+    :root {
+      --bg: #0E102B;
+      --bg-2: #141742;
+      --card: #181B45;
+      --card-2: #1E2254;
+      --border: rgba(167, 180, 255, 0.16);
+      --text: #F4F6FF;
+      --muted: #B8BEDF;
+      --cyan: #22D3EE;
+      --pink: #F472B6;
+      --gold: #FDE68A;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(800px 500px at 95% 8%, rgba(244, 114, 182, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+
+    /* Hero */
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .hero-icon {
+      width: 116px; height: 116px; margin: 0 auto 18px;
+      border-radius: 30px;
+      box-shadow: 0 18px 50px rgba(34, 211, 238, 0.28), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 0%, var(--cyan) 55%, var(--pink) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 620px;
+      font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 7px 16px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--gold);
+      background: rgba(253, 230, 138, 0.10);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 26px; border-radius: 16px;
+      font-size: 1.05rem; font-weight: 700;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-primary {
+      color: #06202A;
+      background: linear-gradient(135deg, var(--cyan), #67E8F9);
+      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.35);
+    }
+    .btn-secondary {
+      color: #2A0A1C;
+      background: linear-gradient(135deg, var(--pink), #F9A8D4);
+      box-shadow: 0 12px 32px rgba(244, 114, 182, 0.32);
+    }
+    .btn small { font-weight: 600; opacity: 0.8; }
+
+    .banner {
+      margin: 40px auto 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    section { padding: 56px 0 8px; }
+    .section-title { text-align: center; margin: 0 0 10px; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -0.01em; }
+    .section-lead { text-align: center; margin: 0 auto 30px; max-width: 680px; color: var(--muted); font-size: 1.05rem; }
+
+    /* Teste Play */
+    .test-box {
+      background: linear-gradient(160deg, var(--card-2), var(--card));
+      border: 1px solid rgba(244, 114, 182, 0.28);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.30);
+    }
+    .test-box .section-title span { color: var(--pink); }
+    .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+    .step {
+      background: rgba(14, 16, 43, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1.3rem; font-weight: 800; color: #0E102B;
+      background: var(--gold);
+    }
+    .step h3 { margin: 0; font-size: 1.2rem; }
+    .step p { margin: 0; color: var(--muted); }
+    .step .btn { width: 100%; margin-top: auto; font-size: 1.05rem; padding: 18px 20px; }
+    .note { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Galeria */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    figure.shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 12px 16px;
+      text-align: center;
+    }
+    figure.shot img { border-radius: 14px; width: 100%; height: auto; }
+    figure.shot figcaption { margin-top: 12px; font-weight: 700; color: var(--text); }
+
+    /* Recursos */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+    }
+    .feature .ico {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.4rem;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      margin-bottom: 12px;
+    }
+    .feature:nth-child(even) .ico { background: rgba(244, 114, 182, 0.12); border-color: rgba(244, 114, 182, 0.30); }
+    .feature h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    footer {
+      margin-top: 64px;
+      padding: 30px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-bottom: 10px; }
+    footer a { font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 34px; }
+      .hero-icon { width: 96px; height: 96px; border-radius: 26px; }
+      .cta { flex-direction: column; }
+      .cta .btn { width: 100%; }
+      .steps { grid-template-columns: 1fr; }
+      .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+      figure.shot { flex: 0 0 72%; scroll-snap-align: center; }
+      .features { grid-template-columns: 1fr; }
+      .test-box { padding: 28px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <img class="hero-icon" src="assets/icon.png" width="116" height="116" alt="Ícone do Botan Files" />
+      <h1>Botan Files</h1>
+      <p class="subtitle">Gerenciador de arquivos rápido, leve e sem anúncios para Android</p>
+      <span class="badge">v1.2.1 · 100% Local · Sem anúncios</span>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/StartStatic1/botan-files/releases/download/v1.2.1/BotanFiles-v1.2.1.apk">
+          ⬇ Baixar APK Direto (v1.2.1)
+        </a>
+        <a class="btn btn-secondary" href="#teste-play">
+          ▶ Participar do Teste na Google Play
+        </a>
+      </div>
+
+      <div class="banner">
+        <img src="assets/banner.png" width="1024" height="500" alt="Botan Files — Gerenciador de arquivos instantâneo" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="teste-play">
+      <div class="wrap">
+        <div class="test-box">
+          <h2 class="section-title">Participe do Teste Fechado na <span>Google Play</span> — 14 dias</h2>
+          <p class="section-lead">São só 2 passos simples. Leva menos de 1 minuto.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h3>Passo 1</h3>
+              <p>Entre no grupo aberto de testadores.</p>
+              <a class="btn btn-primary" href="https://groups.google.com/g/botan-files-testers" target="_blank" rel="noopener">Entrar no grupo de testadores</a>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h3>Passo 2</h3>
+              <p>Aceite o convite e baixe o app pela Google Play.</p>
+              <a class="btn btn-secondary" href="https://play.google.com/apps/testing/com.botan.files" target="_blank" rel="noopener">Aceitar convite na Google Play</a>
+            </div>
+          </div>
+          <p class="note">Use a mesma conta Google nos dois passos e mantenha o app instalado por 14 dias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="telas">
+      <div class="wrap">
+        <h2 class="section-title">Veja o Botan Files por dentro</h2>
+        <p class="section-lead">Telas reais do app: limpo, rápido e fácil de enxergar.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/screen-inicio.jpg" width="1080" height="2400" loading="lazy" alt="Tela Início do Botan Files com categorias e armazenamento" />
+            <figcaption>Início</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screen-armazenamento.jpg" width="1080" height="2400" loading="lazy" alt="Armazenamento no modo Clássico estilo PC com pastinhas amarelas" />
+            <figcaption>Armazenamento estilo PC</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screen-configuracoes.jpg" width="1080" height="2400" loading="lazy" alt="Configurações do Botan Files com temas e estilo da lista" />
+            <figcaption>Configurações</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="wrap">
+        <h2 class="section-title">Recursos principais</h2>
+        <p class="section-lead">Tudo o que você precisa para organizar seus arquivos, sem complicação.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="ico">⚡</div>
+            <h3>Categorias instantâneas</h3>
+            <p>Imagens, Vídeos, Áudio, Documentos, APKs e Downloads organizados na hora, com contagem de itens.</p>
+          </div>
+          <div class="feature">
+            <div class="ico">📁</div>
+            <h3>Modo Clássico (PC)</h3>
+            <p>Layout estilo computador com pastinhas amarelas, lista compacta e leitura rápida.</p>
+          </div>
+          <div class="feature">
+            <div class="ico">☑️</div>
+            <h3>Seleção em lote</h3>
+            <p>Segure em arquivos ou pastas inteiras para selecionar vários itens e mover ou excluir de uma vez.</p>
+          </div>
+          <div class="feature">
+            <div class="ico">🗑️</div>
+            <h3>Lixeira inteligente</h3>
+            <p>Restaure o que apagou por engano ou configure a limpeza automática em 7 ou 30 dias.</p>
+          </div>
+          <div class="feature">
+            <div class="ico">🎨</div>
+            <h3>Temas Claro, Escuro e Botan</h3>
+            <p>Escolha o visual que preferir, incluindo o Tema Botan noturno com detalhes em ciano e rosa.</p>
+          </div>
+          <div class="feature">
+            <div class="ico">🔒</div>
+            <h3>100% local e sem anúncios</h3>
+            <p>Seus arquivos ficam no seu aparelho. Sem anúncios, sem cadastro e sem coleta de dados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="privacy-policy.html">Política de Privacidade</a>
+        <a href="mailto:dornelles10@gmail.com">Contato: dornelles10@gmail.com</a>
+      </div>
+      <div>© 2026 Botan Files · Gerenciador de arquivos para Android</div>
+    </div>
+  </footer>
+</body>
+</html>
