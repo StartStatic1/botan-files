@@ -6,10 +6,11 @@
   <title>Botan Files — Gerenciador de arquivos para Android</title>
   <meta name="description" content="Botan Files: gerenciador de arquivos rápido, leve e sem anúncios para Android. Baixe o APK direto ou participe do teste fechado na Google Play." />
   <meta name="theme-color" content="#0E102B" />
-  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="icon" type="image/webp" href="assets/icon.webp" />
+  <link rel="preload" as="image" href="assets/icon.webp" type="image/webp" />
   <meta property="og:title" content="Botan Files" />
   <meta property="og:description" content="Gerenciador de arquivos rápido, leve e sem anúncios para Android." />
-  <meta property="og:image" content="https://startstatic1.github.io/botan-files/assets/banner.png" />
+  <meta property="og:image" content="https://startstatic1.github.io/botan-files/assets/icon.webp" />
   <style>
     :root {
       --bg: #0E102B;
@@ -44,8 +45,9 @@
     /* Hero */
     .hero { padding: 48px 0 28px; text-align: center; }
     .hero-icon {
-      width: 116px; height: 116px; margin: 0 auto 18px;
-      border-radius: 30px;
+      width: 72px; height: 72px; aspect-ratio: 1 / 1; object-fit: cover;
+      margin: 0 auto 18px;
+      border-radius: 18px;
       box-shadow: 0 18px 50px rgba(34, 211, 238, 0.28), 0 0 0 1px rgba(255,255,255,0.08);
     }
     h1 {
@@ -91,13 +93,6 @@
     }
     .btn small { font-weight: 600; opacity: 0.8; }
 
-    .banner {
-      margin: 40px auto 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-    }
 
     section { padding: 56px 0 8px; }
     .section-title { text-align: center; margin: 0 0 10px; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -0.01em; }
@@ -133,16 +128,18 @@
     .note { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
     /* Galeria */
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
     figure.shot {
       margin: 0;
+      height: auto;
+      align-self: start;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 12px 16px;
       text-align: center;
     }
-    figure.shot img { border-radius: 14px; width: 100%; height: auto; }
+    figure.shot img { width: 100%; height: auto; display: block; border-radius: 16px; }
     figure.shot figcaption { margin-top: 12px; font-weight: 700; color: var(--text); }
 
     /* Recursos */
@@ -181,12 +178,11 @@
     }
     @media (max-width: 640px) {
       .hero { padding-top: 34px; }
-      .hero-icon { width: 96px; height: 96px; border-radius: 26px; }
       .cta { flex-direction: column; }
       .cta .btn { width: 100%; }
       .steps { grid-template-columns: 1fr; }
       .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
-      figure.shot { flex: 0 0 72%; scroll-snap-align: center; }
+      figure.shot { flex: 0 0 72%; scroll-snap-align: center; align-self: start; height: auto; }
       .features { grid-template-columns: 1fr; }
       .test-box { padding: 28px 16px; }
     }
@@ -195,7 +191,7 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <img class="hero-icon" src="assets/icon.png" width="116" height="116" alt="Ícone do Botan Files" />
+      <img class="hero-icon" src="assets/icon.webp" width="72" height="72" decoding="async" alt="Ícone do Botan Files" />
       <h1>Botan Files</h1>
       <p class="subtitle">Gerenciador de arquivos rápido, leve e sem anúncios para Android</p>
       <span class="badge">v1.2.1 · 100% Local · Sem anúncios</span>
@@ -209,9 +205,6 @@
         </a>
       </div>
 
-      <div class="banner">
-        <img src="assets/banner.png" width="1024" height="500" alt="Botan Files — Gerenciador de arquivos instantâneo" />
-      </div>
     </div>
   </header>
 
@@ -246,15 +239,15 @@
         <p class="section-lead">Telas reais do app: limpo, rápido e fácil de enxergar.</p>
         <div class="gallery">
           <figure class="shot">
-            <img src="assets/screen-inicio.jpg" width="1080" height="2400" loading="lazy" alt="Tela Início do Botan Files com categorias e armazenamento" />
+            <img src="assets/screen-inicio.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Tela Início do Botan Files com categorias e armazenamento" />
             <figcaption>Início</figcaption>
           </figure>
           <figure class="shot">
-            <img src="assets/screen-armazenamento.jpg" width="1080" height="2400" loading="lazy" alt="Armazenamento no modo Clássico estilo PC com pastinhas amarelas" />
+            <img src="assets/screen-armazenamento.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Armazenamento no modo Clássico estilo PC com pastinhas amarelas" />
             <figcaption>Armazenamento estilo PC</figcaption>
           </figure>
           <figure class="shot">
-            <img src="assets/screen-configuracoes.jpg" width="1080" height="2400" loading="lazy" alt="Configurações do Botan Files com temas e estilo da lista" />
+            <img src="assets/screen-configuracoes.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Configurações do Botan Files com temas e estilo da lista" />
             <figcaption>Configurações</figcaption>
           </figure>
         </div>
@@ -305,7 +298,6 @@
     <div class="wrap">
       <div class="links">
         <a href="privacy-policy.html">Política de Privacidade</a>
-        <a href="mailto:dornelles10@gmail.com">Contato: dornelles10@gmail.com</a>
       </div>
       <div>© 2026 Botan Files · Gerenciador de arquivos para Android</div>
     </div>
